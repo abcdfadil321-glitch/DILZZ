@@ -536,7 +536,9 @@ function dbOnline(){
     mulai(){
       firebase.initializeApp(firebaseConfig);
       auth = firebase.auth(); fs = firebase.firestore();
-      if(fs.settings) fs.settings({experimentalForceLongPolling:true, merge:true});
+      // Perbaikan: pengaturan ini sebelumnya memakai opsi "merge" yang ditolak (invalid-argument).
+      // Dibungkus try/catch supaya kalau ditolak pun aplikasi tetap jalan.
+      try{ fs.settings({experimentalForceLongPolling:true}) }catch(e){}
       dok = fs.doc('dilzz/data');
       // aplikasi kedua: membuat akun pembeli tanpa mengeluarkan admin
       pembuat = firebase.initializeApp(firebaseConfig, 'pembuat').auth();
