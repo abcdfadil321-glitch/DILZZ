@@ -1,0 +1,625 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DILZZ</title>
+<link href="https://fonts.googleapis.com/css2?family=Bangers&family=Comic+Neue:wght@700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--ink:#111;--kuning:#ffd60a;--merah:#ff2e4d;--biru:#18b6ff;--putih:#fffdf5;--jarak:16px}
+body{font-family:'Comic Neue','Comic Sans MS',cursive;font-weight:700;color:var(--ink);min-height:100vh;line-height:1.35;
+ background:radial-gradient(#0002 20%,transparent 21%) 0 0/14px 14px,
+ repeating-conic-gradient(from 0deg at 50% 0,#ffd60a 0 6deg,#ffc400 6deg 12deg) fixed;
+ padding:var(--jarak) var(--jarak) 40px;position:relative;isolation:isolate;overflow-x:hidden}
+main,header{max-width:460px;margin:0 auto}
+[hidden]{display:none!important}
+h1,h2,button,.btn,.nomor{font-family:'Bangers',Impact,sans-serif;font-weight:400;letter-spacing:1.5px}
+
+/* Judul */
+header{text-align:center;padding:4px 0 22px;position:relative}
+h1{font-size:68px;line-height:1.05;color:var(--putih);-webkit-text-stroke:3px var(--ink);transform:rotate(-3deg);
+ text-shadow:3px 3px 0 var(--merah),6px 6px 0 var(--merah),9px 9px 0 var(--ink);user-select:none;touch-action:manipulation}
+.balon{display:inline-block;margin-top:18px;background:#fff;border:3px solid var(--ink);border-radius:40px;padding:6px 18px;font-size:15px;position:relative;box-shadow:3px 3px 0 var(--ink)}
+.balon:before{content:"";position:absolute;top:-8px;left:calc(50% - 6px);width:12px;height:12px;background:#fff;border:solid var(--ink);border-width:3px 0 0 3px;transform:rotate(45deg)}
+
+/* Kotak */
+.panel,.item{background:var(--putih);border:3px solid var(--ink);border-radius:10px;box-shadow:5px 5px 0 var(--ink)}
+.panel{padding:var(--jarak);margin-bottom:var(--jarak)}
+h2{font-size:23px;line-height:1.2;text-align:center;background:var(--biru);border:3px solid var(--ink);border-radius:6px;padding:6px 10px;margin-bottom:14px;overflow-wrap:anywhere}
+
+/* Isian */
+input,select{display:block;width:100%;height:48px;font:inherit;font-size:16px;color:var(--ink);padding:0 12px;border:3px solid var(--ink);border-radius:8px;background:#fff;margin-bottom:12px}
+input[type=file]{height:auto;padding:10px}
+input:focus,select:focus{outline:none;background:#fff6c2;box-shadow:0 0 0 3px var(--biru)}
+
+/* Tombol */
+button,.btn{display:flex;align-items:center;justify-content:center;gap:6px;min-height:46px;font-size:19px;line-height:1.1;color:var(--ink);text-decoration:none;text-align:center;
+ background:var(--kuning);border:3px solid var(--ink);border-radius:8px;padding:6px 10px;cursor:pointer;box-shadow:0 4px 0 var(--ink);margin-bottom:4px;transition:transform .08s,box-shadow .08s}
+button:active,.btn:active{transform:translateY(4px);box-shadow:0 0 0 var(--ink)}
+button:focus-visible,.btn:focus-visible{outline:3px solid var(--biru);outline-offset:2px}
+button:disabled{opacity:.6}
+.merah{background:var(--merah);color:#fff}.biru{background:var(--biru)}.putih{background:#fff}.penuh{width:100%}
+.penuh+.penuh{margin-top:8px}
+.aksi{display:flex;gap:10px}.aksi>*{flex:1 1 0;min-width:0}
+
+/* Menu */
+.menu{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:8px;background:var(--ink);border-radius:12px;padding:6px;margin-bottom:var(--jarak)}
+.menu button{margin:0;gap:4px;padding:4px;letter-spacing:1px;box-shadow:none;border-color:var(--ink);font-size:17px;min-height:46px}
+.menu button:active{transform:scale(.97)}
+
+/* Daftar link memanjang */
+.daftar{display:flex;flex-direction:column;gap:14px}
+.item{width:100%;padding:12px}
+.atas{display:flex;gap:12px;align-items:center;margin-bottom:12px}
+.nomor{flex:none;width:44px;height:44px;display:grid;place-items:center;font-size:24px;background:var(--merah);color:#fff;border:3px solid var(--ink);border-radius:8px;transform:rotate(-4deg)}
+.info{min-width:0;flex:1}
+.nama{font-size:19px;overflow-wrap:anywhere}
+.url{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:13px;color:#0057b8;overflow-wrap:anywhere}
+.kosong{text-align:center;padding:24px 16px}
+
+/* Sambutan */
+.sambut{text-align:center}
+.sambut small{display:block;font-size:14px;letter-spacing:2px;margin-bottom:6px}
+
+/* Saldo & daftar akun */
+.saldo{text-align:center;background:var(--kuning);border:3px solid var(--ink);border-radius:8px;padding:10px;margin-bottom:14px}
+.saldo b{display:block;font:34px 'Bangers',Impact,sans-serif;letter-spacing:2px;overflow-wrap:anywhere}
+.hasil{border:3px dashed var(--ink);border-radius:8px;padding:10px;text-align:center;margin-bottom:12px;overflow-wrap:anywhere}
+.catat{display:flex;gap:10px;align-items:center;border-top:2px solid #0002;padding:10px 0}
+#riwayat{margin-top:10px}
+.catat div{flex:1;min-width:0;overflow-wrap:anywhere}
+.catat button{flex:none;font-size:15px;min-height:36px;margin:0}
+.mode{font-size:13px;text-align:center}
+.mode:not(:empty){overflow-wrap:anywhere;background:#fff;border:2px solid var(--ink);border-radius:16px;width:fit-content;max-width:100%;margin:0 auto;padding:4px 14px}
+
+/* Tombol bulat bergelombang */
+.gelembung{position:fixed;right:14px;bottom:16px;z-index:5;display:flex;flex-direction:column;align-items:flex-end;gap:10px;pointer-events:none}
+.ajakan{background:#fff;border:3px solid var(--ink);border-radius:30px;padding:5px 12px;box-shadow:3px 3px 0 var(--ink);font-size:13px;animation:goyang 1.6s ease-in-out infinite}
+#bulat{pointer-events:auto;width:64px;height:64px;margin:0;padding:0;font-size:28px;background:var(--merah);box-shadow:4px 4px 0 var(--ink);animation:ombak 3s ease-in-out infinite}
+@keyframes ombak{0%,100%{border-radius:62% 38% 46% 54%/55% 46% 54% 45%}33%{border-radius:42% 58% 62% 38%/45% 60% 40% 55%}66%{border-radius:55% 45% 35% 65%/62% 38% 62% 38%}}
+@keyframes goyang{50%{transform:translateY(-6px)}}
+.lapis{position:fixed;inset:0;z-index:8;overflow-y:auto;background:#000d;padding:24px 16px}
+.lapis>div{max-width:460px;margin:0 auto}
+
+/* Pesan */
+#toast{position:fixed;left:50%;top:40%;transform:translate(-50%,-50%) scale(0);background:var(--kuning);border:4px solid var(--ink);border-radius:12px;box-shadow:6px 6px 0 var(--ink);padding:14px 22px;font:26px 'Bangers',Impact,sans-serif;letter-spacing:1.5px;text-align:center;transition:.2s;z-index:9;pointer-events:none;width:max-content;max-width:85vw}
+#toast.muncul{transform:translate(-50%,-50%) scale(1) rotate(-3deg)}
+
+/* Bintang komik, ditaruh di pinggir agar tidak ramai */
+.hiasan{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
+.bintang{position:absolute;width:var(--s);height:var(--s);filter:drop-shadow(3px 3px 0 #111);animation:denyut 3s ease-in-out infinite;animation-delay:var(--d,0s)}
+.bintang:before,.bintang:after{content:"";position:absolute;inset:0;background:#111;clip-path:polygon(50% 0,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%)}
+.bintang:after{inset:12%;background:var(--w,#ff2e4d)}
+@keyframes denyut{50%{transform:scale(1.15) rotate(10deg)}}
+@media (prefers-reduced-motion:reduce){.bintang,.ajakan,#bulat{animation:none}}
+</style>
+</head>
+<body>
+<div class="hiasan" aria-hidden="true">
+ <i class="bintang" style="--s:54px;left:-22px;top:42%"></i>
+ <i class="bintang" style="--s:62px;right:-26px;top:60%;--d:.7s"></i>
+ <i class="bintang" style="--s:48px;left:-16px;top:82%;--d:1.4s"></i>
+</div>
+<header>
+ <i class="bintang" aria-hidden="true" style="--s:44px;left:0;top:6px"></i>
+ <i class="bintang" aria-hidden="true" style="--s:36px;right:0;top:60px;--d:.9s"></i>
+ <h1 id="logo">DILZZ</h1><div class="balon" id="slogan">Pilih link, salin atau buka!</div>
+</header>
+
+<main>
+ <section id="layarMasuk">
+  <div class="panel" id="formPembeli">
+   <h2>MASUK</h2>
+   <input id="masukNama" placeholder="Nama" autocomplete="username" autocapitalize="none">
+   <input id="masukPw" type="password" placeholder="Password" autocomplete="current-password">
+   <button type="button" class="penuh merah" id="masukBtn">MASUK!</button>
+  </div>
+  <div class="panel" id="formAdmin" hidden>
+   <h2>MASUK ADMIN</h2>
+   <input id="adminEmail" type="email" placeholder="Email admin" autocapitalize="none">
+   <input id="adminPw" type="password" placeholder="Password">
+   <button type="button" class="penuh merah" id="adminBtn">MASUK!</button>
+   <button type="button" class="penuh putih" id="lupa" style="margin-top:8px">LUPA / RESET PW</button>
+  </div>
+  <p class="mode" id="mode"></p>
+ </section>
+
+ <section id="pembeli" hidden>
+  <div class="panel sambut">
+   <small>SELAMAT DATANG</small>
+   <h2 id="sambutan"></h2>
+   <div class="aksi"><button type="button" id="bukaReset" class="biru">🔑 RESET PW</button><button type="button" id="keluarPembeli" class="putih">KELUAR</button></div>
+   <div id="kotakReset" hidden style="margin-top:14px">
+    <input id="pwLama" type="password" placeholder="Password lama">
+    <input id="pwBaru" type="password" placeholder="Password baru (minimal 6)">
+    <button type="button" class="penuh merah" id="gantiBtn">SIMPAN PASSWORD</button>
+   </div>
+  </div>
+  <div class="menu"><button type="button" id="mLink" class="merah">🔗 LINK</button><button type="button" id="mHitung" class="putih">💰 UNTUNG JUAL WEB</button></div>
+  <div id="halLink">
+  <input id="cari" type="search" placeholder="🔍 Cari nama link..." aria-label="Cari nama link">
+  <div class="daftar" id="daftarPembeli"></div>
+  </div>
+  <div id="halHitung" hidden>
+   <div class="panel">
+    <h2>UNTUNG JUAL WEB</h2>
+    <div class="saldo">SALDO SEKARANG<b id="saldo">Rp 0</b></div>
+    <select id="webPilih" aria-label="Pilih web yang dijual"></select>
+    <input id="webJual" placeholder="Harga jual (contoh 150.000)" inputmode="numeric">
+    <div class="hasil" id="hasil"></div>
+    <button type="button" class="penuh merah" id="jualBtn">CATAT PENJUALAN!</button>
+    <div id="riwayat"></div>
+   </div>
+  </div>
+  <div style="height:110px"></div>
+ </section>
+
+ <section id="admin" hidden>
+  <div class="menu"><button type="button" id="aLink">🔗 LINK</button><button type="button" id="aAkun">👤 AKUN</button><button type="button" id="aData">💾 DATA</button></div>
+  <div id="tabLink">
+  <div class="panel">
+   <h2 id="judulForm">TAMBAH LINK</h2>
+   <input id="nama" placeholder="Nama link" maxlength="80">
+   <input id="link" placeholder="https://contoh.com" inputmode="url">
+   <button type="button" class="penuh merah" id="simpanBtn">SIMPAN!</button>
+   <button type="button" class="penuh putih" id="batal" hidden style="margin-top:8px">BATAL</button>
+  </div>
+  <div class="daftar" id="daftarAdmin" style="margin-bottom:var(--jarak)"></div>
+  </div>
+  <div id="tabAkun" hidden>
+  <div class="panel">
+   <h2>ISI AKUN PEMBELI</h2>
+   <input id="akunNama" placeholder="Nama (3-20 huruf/angka, tanpa spasi)" maxlength="20" autocapitalize="none" autocomplete="off">
+   <input id="akunPw" placeholder="Password (minimal 6)" autocapitalize="none" autocomplete="off">
+   <button type="button" class="penuh merah" id="akunBtn">BUAT AKUN!</button>
+  </div>
+  <div class="panel">
+   <h2>DAFTAR AKUN</h2>
+   <div id="daftarAkun"></div>
+  </div>
+  </div>
+  <div id="tabData" hidden>
+  <div class="panel">
+   <h2>CADANGAN LINK</h2>
+   <input id="kode" placeholder="Tempel kode data di sini">
+   <div class="aksi"><button type="button" class="biru" id="ekspor">SALIN KODE</button><button type="button" id="impor">PAKAI KODE</button></div>
+  </div>
+  </div>
+  <button type="button" class="penuh putih" id="keluarAdmin">KELUAR ADMIN</button>
+ </section>
+</main>
+
+<div class="gelembung" id="gelembung" hidden>
+ <div class="ajakan">Simpan link mu di sini!</div>
+ <button type="button" id="bulat" aria-label="Simpan link pribadi">🔖</button>
+</div>
+
+<div class="lapis" id="lapisPribadi" hidden><div>
+ <div class="panel">
+  <h2>LINK PRIBADIKU</h2>
+  <p style="margin-bottom:12px">Tidak tampil untuk pembeli lain. Tersimpan di HP ini.</p>
+  <input id="pNama" placeholder="Nama link" maxlength="80">
+  <input id="pLink" placeholder="Isi link" inputmode="url">
+  <button type="button" class="penuh merah" id="pSimpan">SIMPAN!</button>
+  <button type="button" class="penuh putih" id="pTutup" style="margin-top:8px">TUTUP</button>
+ </div>
+ <div class="daftar" id="daftarPribadi"></div>
+</div></div>
+<div id="toast" role="status"></div>
+
+<script>
+// Di sebagian aplikasi (WebView/APK) IndexedDB menggantung dan membuat login macet.
+// Dimatikan agar Firebase memakai localStorage.
+try{ Object.defineProperty(window, 'indexedDB', {configurable:true, value:undefined}) }catch(e){}
+</script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script>
+// ====== CONFIG FIREBASE PROYEK DILZZ ======
+const firebaseConfig = {
+  apiKey: "AIzaSyC2hPGuW2tc6MoGcdifrUwNOnDeoYrqEXU",
+  authDomain: "dilzz-ecb3d.firebaseapp.com",
+  projectId: "dilzz-ecb3d",
+  storageBucket: "dilzz-ecb3d.firebasestorage.app",
+  messagingSenderId: "249389972927",
+  appId: "1:249389972927:web:a00513812ade3008edb50a"
+};
+// =========================================================
+const ONLINE = !firebaseConfig.apiKey.startsWith('ISI_');
+const DOMAIN = '@dilzz.example.com';   // alamat buatan untuk akun pembeli
+
+const $ = id => document.getElementById(id);
+function baca(k, cadangan){ try{ const v = localStorage.getItem(k); return v ? JSON.parse(v) : cadangan }catch(e){ return cadangan } }
+function tulis(k, v){ try{ localStorage.setItem(k, JSON.stringify(v)); return true }catch(e){ return false } }
+
+let timer;
+function pesan(t){ $('toast').textContent = t; $('toast').classList.add('muncul'); clearTimeout(timer); timer = setTimeout(()=>$('toast').classList.remove('muncul'), 1800) }
+function rapikan(u){
+  u = String(u).trim();
+  if(!u || /\s/.test(u)) return null;
+  if(!/^[a-z][a-z0-9+.-]*:\/\//i.test(u)) u = 'https://' + u;
+  try{ const x = new URL(u); return /^https?:$/.test(x.protocol) && x.hostname.includes('.') ? x.href : null }catch(e){ return null }
+}
+const bersih = d => (Array.isArray(d) ? d : []).map(x => ({nama:String((x && x.nama) || ''), url:rapikan((x && x.url) || '')})).filter(x => x.nama && x.url);
+function salin(teks){
+  const manual = () => {
+    const a = document.createElement('textarea'); a.value = teks; document.body.appendChild(a); a.select();
+    let ok = false; try{ ok = document.execCommand('copy') }catch(e){}
+    a.remove(); pesan(ok ? 'TERSALIN!' : 'GAGAL SALIN, TAHAN LINKNYA');
+  };
+  if(navigator.clipboard && isSecureContext) navigator.clipboard.writeText(teks).then(()=>pesan('TERSALIN!'), manual);
+  else manual();
+}
+function el(tag, kelas, teks){ const e = document.createElement(tag); if(kelas) e.className = kelas; if(teks !== undefined) e.textContent = teks; return e }
+function tombol(teks, kelas, aksi){ const b = el('button', kelas, teks); b.type = 'button'; b.onclick = aksi; return b }
+function yakin(b){
+  if(b.dataset.yakin) return true;
+  const asli = b.textContent; b.dataset.yakin = '1'; b.textContent = 'YAKIN?';
+  setTimeout(()=>{ delete b.dataset.yakin; b.textContent = asli }, 3000);
+  return false;
+}
+function pasang(tombolId, inputIds, aksi){
+  let sibuk = false;
+  const jalan = async () => { if(sibuk) return; sibuk = true; try{ await aksi() } finally{ sibuk = false } };
+  $(tombolId).onclick = jalan;
+  inputIds.forEach(id => $(id).onkeydown = e => { if(e.key === 'Enter'){ e.preventDefault(); jalan() } });
+}
+function bukaLink(teks, url){ const a = el('a','btn merah',teks); a.href = url; a.target = '_blank'; a.rel = 'noopener noreferrer'; return a }
+
+// ---------- Keadaan aplikasi ----------
+let sesi = null;            // null | {peran:'pembeli', id, nama} | {peran:'admin'}
+let links = [], akun = [], editIndex = -1, status = 'Memuat link...';
+
+function kartu(data, i, ...aksiBtn){
+  const item = el('article','item'), atas = el('div','atas'), info = el('div','info'), aksi = el('div','aksi');
+  const a = el('a','url',data.url); a.href = data.url; a.target = '_blank'; a.rel = 'noopener noreferrer';
+  info.append(el('div','nama',data.nama), a);
+  atas.append(el('div','nomor',i+1), info);
+  aksi.append(...aksiBtn); item.append(atas, aksi);
+  return item;
+}
+function tampil(){
+  isiPilihan();
+  const q = $('cari').value.toLowerCase(), P = $('daftarPembeli');
+  P.replaceChildren(); $('daftarAdmin').replaceChildren();
+  links.forEach((d,i)=>{
+    if(d.nama.toLowerCase().includes(q)) P.append(kartu(d,i, tombol('SALIN','',()=>salin(d.url)), bukaLink('BUKA ➜',d.url)));
+    if(sesi && sesi.peran === 'admin') $('daftarAdmin').append(kartu(d,i,
+      tombol('EDIT','biru',()=>mulaiEdit(i)),
+      tombol('HAPUS','merah',async e=>{ if(yakin(e.currentTarget) && await db.simpanLink(links.filter((_,n)=>n!==i))) resetForm() })));
+  });
+  if(!P.children.length) P.append(el('div','panel kosong', links.length ? 'Link tidak ditemukan.' : status));
+}
+function tampilAkun(){
+  const D = $('daftarAkun');
+  D.replaceChildren(...akun.map((x,i)=>{
+    const baris = el('div','catat');
+    baris.append(el('div','', (i+1) + '. 👤 ' + x.nama), tombol('HAPUS','merah',e=>{ if(yakin(e.currentTarget)) db.hapusAkun(x.id) }));
+    return baris;
+  }));
+  if(!akun.length) D.append(el('p','','Belum ada akun.'));
+}
+function tampilkanLayar(s){
+  const ganti = !sesi || !s || sesi.id !== s.id || sesi.peran !== s.peran;
+  sesi = s;
+  const beli = !!s && s.peran === 'pembeli', adm = !!s && s.peran === 'admin';
+  $('layarMasuk').hidden = !!s; $('pembeli').hidden = !beli; $('admin').hidden = !adm; $('gelembung').hidden = !beli;
+  $('slogan').textContent = s ? 'Pilih link, salin atau buka!' : 'Masuk dulu ya!';
+  if(beli) $('sambutan').textContent = s.nama.toUpperCase();
+  if(!ganti) return;
+  ['masukPw','adminPw','pwLama','pwBaru','akunNama','akunPw','pNama','pLink','kode','webJual','cari'].forEach(id => $(id).value = '');
+  $('kotakReset').hidden = true; $('lapisPribadi').hidden = true; $('formPembeli').hidden = false; $('formAdmin').hidden = true;
+  kas = rapikanKas(beli ? baca('dilzz_kas_' + s.id, baca('dilzz_kas', null)) : null);
+  pribadi = beli ? bersih(baca('dilzz_pribadi_' + s.id, [])) : [];
+  resetForm(); pilihMenu(false); tabAdmin('Link'); tampil(); tampilKas(); tampilPribadi(); tampilAkun(); scrollTo(0,0);
+}
+
+// ---------- Menu admin ----------
+function tabAdmin(pilih){
+  ['Link','Akun','Data'].forEach(n => { $('tab'+n).hidden = n !== pilih; $('a'+n).className = n === pilih ? 'merah' : 'putih' });
+}
+['Link','Akun','Data'].forEach(n => $('a'+n).onclick = () => tabAdmin(n));
+
+// ---------- Link (admin) ----------
+function resetForm(){ editIndex = -1; $('nama').value = ''; $('link').value = ''; $('judulForm').textContent = 'TAMBAH LINK'; $('batal').hidden = true }
+function mulaiEdit(i){
+  editIndex = i; $('nama').value = links[i].nama; $('link').value = links[i].url;
+  $('judulForm').textContent = 'EDIT LINK ' + (i+1); $('batal').hidden = false;
+  $('judulForm').scrollIntoView({behavior:'smooth'});
+}
+pasang('simpanBtn', ['nama','link'], async () => {
+  const nama = $('nama').value.trim(), url = rapikan($('link').value);
+  if(!nama || !url) return pesan('NAMA / LINK SALAH!');
+  const baru = links.slice();
+  if(editIndex < 0) baru.push({nama,url}); else baru[editIndex] = {nama,url};
+  if(await db.simpanLink(baru)) resetForm();
+});
+$('batal').onclick = resetForm;
+$('cari').oninput = tampil;
+$('ekspor').onclick = () => { const k = JSON.stringify(links); $('kode').value = k; salin(k) };
+$('impor').onclick = async e => {
+  const b = e.currentTarget;
+  let baru; try{ const d = JSON.parse($('kode').value); baru = bersih(d); if(!Array.isArray(d) || baru.length !== d.length) throw 0 }catch(x){ return pesan('KODE SALAH!') }
+  if(!yakin(b)) return pesan('TEKAN LAGI UNTUK GANTI');
+  if(await db.simpanLink(baru)){ resetForm(); $('kode').value = '' }
+};
+
+// ---------- Akun & password ----------
+pasang('akunBtn', ['akunNama','akunPw'], async () => {
+  const nama = $('akunNama').value.trim(), pw = $('akunPw').value;
+  if(!/^[A-Za-z0-9_]{3,20}$/.test(nama)) return pesan('NAMA 3-20 HURUF/ANGKA!');
+  if(pw.length < 6) return pesan('PW MINIMAL 6!');
+  if(akun.some(x => x.nama.toLowerCase() === nama.toLowerCase())) return pesan('NAMA SUDAH DIPAKAI!');
+  if(await db.buatAkun(nama, pw)){ $('akunNama').value = ''; $('akunPw').value = '' }
+});
+pasang('masukBtn', ['masukNama','masukPw'], async () => {
+  const nama = $('masukNama').value.trim(), pw = $('masukPw').value;
+  if(!nama || !pw) return pesan('ISI NAMA & PW!');
+  await db.masukPembeli(nama, pw);
+});
+pasang('adminBtn', ['adminEmail','adminPw'], () => db.masukAdmin($('adminEmail').value.trim(), $('adminPw').value));
+pasang('gantiBtn', ['pwLama','pwBaru'], async () => {
+  const lama = $('pwLama').value, baru = $('pwBaru').value;
+  if(!lama || baru.length < 6) return pesan('PW BARU MINIMAL 6!');
+  if(await db.gantiPw(lama, baru)){ $('pwLama').value = ''; $('pwBaru').value = ''; $('kotakReset').hidden = true; pesan('PW DIGANTI!') }
+});
+$('bukaReset').onclick = () => $('kotakReset').hidden = !$('kotakReset').hidden;
+$('keluarPembeli').onclick = $('keluarAdmin').onclick = () => db.keluar();
+$('lupa').onclick = () => db.lupaAdmin();
+// Pintu rahasia admin: ketuk DILZZ 5 kali di layar masuk
+let ketuk = 0, jeda;
+$('logo').onclick = () => {
+  if(sesi) return;
+  clearTimeout(jeda); jeda = setTimeout(()=>ketuk = 0, 1000);
+  if(++ketuk === 5){ ketuk = 0; const a = $('formAdmin').hidden; $('formAdmin').hidden = !a; $('formPembeli').hidden = a }
+};
+
+// ---------- Link pribadi pembeli ----------
+let pribadi = [];
+function simpanPribadi(baru){
+  if(!tulis('dilzz_pribadi_' + sesi.id, baru)){ pesan('GAGAL SIMPAN!'); return false }
+  pribadi = baru; tampilPribadi(); return true;
+}
+function tampilPribadi(){
+  $('daftarPribadi').replaceChildren(...pribadi.map((d,i)=>kartu(d,i,
+    tombol('SALIN','',()=>salin(d.url)), bukaLink('BUKA ➜',d.url),
+    tombol('HAPUS','putih',e=>{ if(yakin(e.currentTarget)) simpanPribadi(pribadi.filter((_,n)=>n!==i)) }))));
+}
+$('bulat').onclick = () => $('lapisPribadi').hidden = false;
+$('pTutup').onclick = () => $('lapisPribadi').hidden = true;
+pasang('pSimpan', ['pNama','pLink'], () => {
+  const nama = $('pNama').value.trim(), url = rapikan($('pLink').value);
+  if(!nama || !url) return pesan('NAMA / LINK SALAH!');
+  if(simpanPribadi([...pribadi, {nama,url}])){ $('pNama').value = ''; $('pLink').value = ''; pesan('TERSIMPAN!') }
+});
+
+// ===== HITUNG UNTUNG =====
+function pilihMenu(hitung){
+  $('halLink').hidden = hitung; $('halHitung').hidden = !hitung;
+  $('mHitung').className = hitung ? 'merah' : 'putih'; $('mLink').className = hitung ? 'putih' : 'merah';
+}
+$('mLink').onclick = () => pilihMenu(false);
+$('mHitung').onclick = () => pilihMenu(true);
+let kas = {awal:0, jual:[]};
+const angka = t => Number(String(t).replace(/\D/g,'').slice(0,12));
+const rp = n => (n < 0 ? '-' : '') + 'Rp ' + Math.abs(n).toLocaleString('id-ID');
+const hitungSaldo = () => kas.jual.reduce((t,x)=>t+x.jual,0);
+function rapikanKas(d){
+  return {jual: (d && Array.isArray(d.jual) ? d.jual : []).map(x=>({nama:String(x.nama||''), jual:Number(x.jual)||0, waktu:Number(x.waktu)||0}))};
+}
+function pratinjau(){
+  $('hasil').textContent = 'Saldo jadi: ' + rp(hitungSaldo() + angka($('webJual').value));
+}
+// Isi pilihan dengan nomor dan nama dari daftar link
+function isiPilihan(){
+  const s = $('webPilih'), lama = s.selectedIndex > 0 ? s.options[s.selectedIndex].dataset.nama : '';
+  const awal = el('option','', links.length ? '👇 Pilih No & Nama Web' : 'Belum ada web'); awal.value = '';
+  s.replaceChildren(awal, ...links.map((d,i)=>{
+    const o = el('option','','No ' + (i+1) + ' - ' + d.nama); o.value = String(i); o.dataset.nama = d.nama;
+    if(d.nama === lama) o.selected = true;
+    return o;
+  }));
+}
+function tampilKas(){
+  $('saldo').textContent = rp(hitungSaldo());
+  $('riwayat').replaceChildren(...kas.jual.map((x,i)=>{
+    const baris = el('div','catat'), isi = el('div');
+    isi.append(el('div','',x.nama), el('div','','Jual ' + rp(x.jual)),
+      el('small','',new Date(x.waktu).toLocaleDateString('id-ID')));
+    baris.append(isi, tombol('HAPUS','merah',e=>{ if(yakin(e.currentTarget)) simpanKas({...kas, jual:kas.jual.filter((_,n)=>n!==i)}) }));
+    return baris;
+  }).reverse());
+  pratinjau();
+}
+let sibukKas = false;
+async function catatJual(){
+  const s = $('webPilih'), jual = angka($('webJual').value);
+  if(!s.value) return pesan('PILIH WEB DULU!');
+  if(!jual) return pesan('ISI HARGA JUAL!');
+  if(sibukKas) return;
+  sibukKas = true;
+  const nama = s.options[s.selectedIndex].textContent;
+  if(await simpanKas({jual:[...kas.jual, {nama,jual,waktu:Date.now()}]})){
+    s.value = ''; $('webJual').value = ''; pratinjau();
+  }
+  sibukKas = false;
+}
+['webJual'].forEach(id => $(id).oninput = () => {
+  const v = $(id).value; $(id).value = /\d/.test(v) ? angka(v).toLocaleString('id-ID') : ''; pratinjau();
+});
+pasang('jualBtn', ['webJual'], catatJual);
+function simpanKas(baru){
+  if(!sesi || !tulis('dilzz_kas_' + sesi.id, baru)){ pesan('GAGAL SIMPAN!'); return false }
+  kas = baru; tampilKas(); pesan('SALDO: ' + rp(hitungSaldo())); return true;
+}
+
+// ---------- MODE COBA: data hanya di HP ini ----------
+function dbLokal(){
+  const daftarAkun = () => baca('dilzz_akun', []);
+  const simpanAkun = d => { if(!tulis('dilzz_akun', d)){ pesan('GAGAL SIMPAN!'); return false } akun = d; tampilAkun(); return true };
+  const sebagai = s => { tulis('dilzz_sesi', s); tampilkanLayar(s) };
+  return {
+    mulai(){
+      $('mode').textContent = 'MODE COBA: belum online';
+      $('adminEmail').hidden = true; $('adminPw').placeholder = 'PIN admin'; $('lupa').hidden = true;
+      links = bersih(baca('dilzz_links', [])); akun = daftarAkun(); status = 'Belum ada link.';
+      const s = baca('dilzz_sesi', null);
+      tampilkanLayar(s && s.peran === 'pembeli' && akun.some(x=>x.id === s.id) ? s : null);
+    },
+    masukPembeli(nama, pw){
+      const x = daftarAkun().find(x => x.nama.toLowerCase() === nama.toLowerCase() && x.pw === pw);
+      if(!x) return pesan('NAMA / PW SALAH!');
+      sebagai({peran:'pembeli', id:x.id, nama:x.nama});
+    },
+    masukAdmin(_, pin){
+      if(pin.trim() !== String(baca('dilzz_pin','1234'))) return pesan('PIN SALAH!');
+      akun = daftarAkun(); tampilkanLayar({peran:'admin'});
+    },
+    keluar(){ sebagai(null) },
+    simpanLink(baru){ if(!tulis('dilzz_links', baru)){ pesan('GAGAL SIMPAN!'); return false } links = baru; tampil(); pesan('TERSIMPAN!'); return true },
+    buatAkun(nama, pw){ const ok = simpanAkun([...akun, {id:'a' + Date.now().toString(36), nama, pw}]); if(ok) pesan('AKUN DIBUAT!'); return ok },
+    hapusAkun(id){ if(simpanAkun(akun.filter(x=>x.id !== id))) pesan('AKUN DIHAPUS!') },
+    gantiPw(lama, baru){
+      const d = daftarAkun(), x = d.find(x=>x.id === sesi.id);
+      if(!x || x.pw !== lama){ pesan('PW LAMA SALAH!'); return false }
+      x.pw = baru; return simpanAkun(d);
+    },
+    lupaAdmin(){}
+  };
+}
+
+// ---------- MODE ONLINE: Firebase ----------
+// Tampilkan penyebab error di layar masuk (tidak hilang sendiri)
+function lapor(e){
+  const kode = (e && (e.code || e.message)) || String(e);
+  const arti = {
+    'auth/invalid-credential':'Email atau password salah.',
+    'auth/internal-error':'Firebase menolak permintaan.',
+    'auth/wrong-password':'Password salah.',
+    'auth/user-not-found':'Email belum dibuat di Authentication.',
+    'auth/invalid-email':'Penulisan email salah.',
+    'auth/operation-not-allowed':'Email/Password belum diaktifkan di Authentication.',
+    'auth/network-request-failed':'Tidak bisa menghubungi Firebase. Buka sebagai APK atau di Chrome.',
+    'auth/too-many-requests':'Terlalu sering mencoba. Tunggu beberapa menit.',
+    'auth/operation-not-supported-in-this-environment':'Cara membuka file ini tidak didukung Firebase.',
+    'auth/web-storage-unsupported':'Penyimpanan web diblokir di aplikasi ini.',
+    'permission-denied':'Aturan Firestore menolak. Cek UID dan tombol Publish.'
+  }[kode] || 'Terjadi error.';
+  $('mode').textContent = arti + ' [' + kode + ' | ' + location.protocol + ']';
+}
+
+// Jika terlalu lama, beri tahu macet di tahap mana
+let tahap = '', jaga;
+function pantauMacet(){
+  tahap = 'login'; $('mode').textContent = 'Sedang masuk...';
+  clearTimeout(jaga);
+  jaga = setTimeout(() => {
+    if(sesi) return;
+    $('mode').textContent = (tahap === 'login' ? 'Macet di LOGIN: Firebase Auth tidak menjawab.' : 'Macet di DATABASE: Firestore tidak menjawab.')
+      + ' [' + location.protocol + ' | ' + (navigator.onLine ? 'online' : 'offline') + ']';
+  }, 15000);
+}
+
+function dbOnline(){
+  let auth, fs, pembuat, dok, lepas = [], siap = false;
+  const gagal = e => pesan(e && e.code === 'permission-denied' ? 'BUKAN AKUN ADMIN!' : e && e.code === 'auth/network-request-failed' ? 'CEK INTERNET!' : 'GAGAL!');
+  const berhenti = () => { lepas.forEach(f=>f()); lepas = []; siap = false; links = []; akun = []; status = 'Memuat link...' };
+  const pantauLink = () => lepas.push(dok.onSnapshot({includeMetadataChanges:true}, s => {
+    if(!s.metadata.fromCache) siap = true;
+    links = bersih(s.exists ? s.data().links : []); status = siap ? 'Belum ada link.' : 'Memuat link... cek internet.';
+    if(editIndex >= links.length) resetForm();
+    tampil();
+  }, () => { status = 'Gagal memuat link.'; tampil() }));
+  return {
+    mulai(){
+      firebase.initializeApp(firebaseConfig);
+      auth = firebase.auth(); fs = firebase.firestore();
+      if(fs.settings) fs.settings({experimentalForceLongPolling:true, merge:true});
+      dok = fs.doc('dilzz/data');
+      // aplikasi kedua: membuat akun pembeli tanpa mengeluarkan admin
+      pembuat = firebase.initializeApp(firebaseConfig, 'pembuat').auth();
+      tampilkanLayar(null);
+      auth.onAuthStateChanged(u => {
+        berhenti();
+        if(!u) return tampilkanLayar(null);
+        tahap = 'database';
+        if(u.email.endsWith(DOMAIN)){
+          let mulaiLink = false;
+          lepas.push(fs.doc('akun/' + u.uid).onSnapshot({includeMetadataChanges:true}, s => {
+            if(!s.exists){ if(!s.metadata.fromCache){ pesan('AKUN SUDAH DIHAPUS!'); auth.signOut() } return }
+            tampilkanLayar({peran:'pembeli', id:u.uid, nama:String(s.data().nama)});
+            if(!mulaiLink){ mulaiLink = true; pantauLink() }
+          }, () => { pesan('AKUN TIDAK AKTIF!'); auth.signOut() }));
+        }else{
+          // daftar akun hanya bisa dibaca admin, sekaligus jadi pemeriksaan
+          lepas.push(fs.collection('akun').onSnapshot(q => {
+            akun = q.docs.map(d => ({id:d.id, nama:String(d.data().nama)})).sort((a,b)=>a.nama.localeCompare(b.nama));
+            if(!sesi){ $('mode').textContent = ''; tampilkanLayar({peran:'admin'}); pantauLink() } else tampilAkun();
+          }, e => { gagal(e); lapor(e); if(e.code === 'permission-denied') $('mode').textContent += ' UID akun ini: ' + u.uid; auth.signOut() }));
+        }
+      });
+    },
+    async masukPembeli(nama, pw){
+      pantauMacet();
+      try{ await auth.signInWithEmailAndPassword(nama.toLowerCase() + DOMAIN, pw) }
+      catch(e){ clearTimeout(jaga); lapor(e); pesan(e.code === 'auth/network-request-failed' ? 'CEK INTERNET!' : 'NAMA / PW SALAH!') }
+    },
+    async masukAdmin(email, pw){
+      if(!email || !pw) return pesan('ISI EMAIL & PW!');
+      pantauMacet();
+      try{ await auth.signInWithEmailAndPassword(email, pw) }catch(e){ clearTimeout(jaga); pesan('GAGAL MASUK!'); lapor(e) }
+    },
+    keluar(){ auth.signOut() },
+    async simpanLink(baru){
+      if(!siap){ pesan('BELUM TERSAMBUNG!'); return false }
+      pesan('MENYIMPAN...');
+      try{ await dok.set({links:baru}); pesan('TERSIMPAN!'); return true }catch(e){ gagal(e); return false }
+    },
+    async buatAkun(nama, pw){
+      const email = nama.toLowerCase() + DOMAIN;
+      pesan('MEMBUAT...');
+      let u, baru = false;
+      try{
+        await pembuat.setPersistence(firebase.auth.Auth.Persistence.NONE);
+        try{ u = (await pembuat.createUserWithEmailAndPassword(email, pw)).user; baru = true }
+        catch(e){
+          if(e.code !== 'auth/email-already-in-use') throw e;
+          // nama pernah dihapus: bisa diaktifkan lagi dengan password terakhirnya
+          try{ u = (await pembuat.signInWithEmailAndPassword(email, pw)).user }catch(x){ pesan('NAMA SUDAH DIPAKAI!'); return false }
+        }
+        try{ await fs.doc('akun/' + u.uid).set({nama}) }catch(e){ if(baru) await u.delete(); throw e }
+        pesan('AKUN DIBUAT!'); return true;
+      }catch(e){ gagal(e); return false }
+      finally{ pembuat.signOut() }
+    },
+    async hapusAkun(id){ try{ await fs.doc('akun/' + id).delete(); pesan('AKUN DIHAPUS!') }catch(e){ gagal(e) } },
+    async gantiPw(lama, baru){
+      try{
+        const u = auth.currentUser;
+        await u.reauthenticateWithCredential(firebase.auth.EmailAuthProvider.credential(u.email, lama));
+        await u.updatePassword(baru); return true;
+      }catch(e){ pesan(e.code === 'auth/network-request-failed' ? 'CEK INTERNET!' : 'PW LAMA SALAH / GAGAL!'); return false }
+    },
+    async lupaAdmin(){
+      const email = $('adminEmail').value.trim();
+      if(!email) return pesan('ISI EMAIL DULU!');
+      try{ await auth.sendPasswordResetEmail(email); pesan('CEK EMAIL KAMU!') }catch(e){ pesan('GAGAL KIRIM EMAIL!') }
+    }
+  };
+}
+
+let db;
+try{
+  db = ONLINE ? dbOnline() : dbLokal();
+  db.mulai();
+}catch(e){
+  $('mode').textContent = typeof firebase === 'undefined'
+    ? 'File Firebase gagal dimuat (diblokir atau tidak ada internet). [' + location.protocol + ']'
+    : 'Gagal memulai: ' + (e.code || e.message) + ' [' + location.protocol + ']';
+  db = {masukPembeli:()=>pesan('CEK INTERNET!'), masukAdmin:()=>pesan('CEK INTERNET!'), lupaAdmin:()=>pesan('CEK INTERNET!'), keluar(){}};
+}
+</script>
+</body>
+</html>
